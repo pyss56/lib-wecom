@@ -25,9 +25,10 @@ FILES = ("__init__.py", "client.py", "crypto.py")
 
 
 def _version() -> str:
-    ns: dict = {}
-    exec((SRC / "__init__.py").read_text(encoding="utf-8"), ns)
-    return str(ns.get("__version__", "unknown"))
+    import re
+    text = (SRC / "__init__.py").read_text(encoding="utf-8")
+    m = re.search(r"__version__\s*=\s*['\"]([^'\"]+)['\"]", text)
+    return m.group(1) if m else "unknown"
 
 
 def _commit() -> str:
